@@ -261,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <dt>Takeaway</dt>
           <dd>Agree on the approach before starting work and raising a PR. End-to-end tests reveal edge cases and bugs that unit tests miss.</dd>
         </dl>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Cashu</span><span class="tag">Integration testing</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Integration testing</span></div>
       </div>
     </article>
 
@@ -275,7 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <h3>Operation IDs that survive React StrictMode</h3>
         <dl>
           <dt>Problem</dt>
-          <dd>Under StrictMode, the mint, melt, send and receive hooks didn't hydrate their operation IDs correctly (issue #555).</dd>
+          <dd>When a hook (mint, melt, send or receive) was given only an operation ID, for example after a page reload, it has to load that operation from storage and attach it, which coco calls hydration. Under React StrictMode, effects run twice. The second run hit the hook's action lock, failed, and unbound the hook. The first read then succeeded but threw its result away, so the hook ended up with no operation and <code>execute()</code> failed (issue #555).</dd>
           <dt>What I did</dt>
           <dd><ul>
             <li>Moved shared hydration into <code>operationHookUtils</code>: load the initial operation outside the action lock, and ignore reads that settle after a reset or unmount.</li>
